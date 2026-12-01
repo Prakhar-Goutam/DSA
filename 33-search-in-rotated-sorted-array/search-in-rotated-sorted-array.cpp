@@ -3,37 +3,38 @@ public:
     int search(vector<int>& nums, int target) {
 
         int n = nums.size();
-        int low = 0;
-        int high = n-1;
-        
-        while (low <= high) {
+        int st = 0;
+        int ed = n-1;
 
-            int mid = low + (high - low)/2;
+        while (st<=ed) {
 
-            if (nums[mid]==target){
-                return mid;
+            int mid = st + (ed-st) / 2;
+
+            if (nums[mid] == target) {
+                return mid ;
             }
 
-            //// left sorted
-            if (nums[low] <= nums[mid]) {
+            // left sorted
 
-                if (target>=nums[low] && target <= nums[mid]) {
-                    high = mid-1;
+            if (nums[st] <= nums[mid]) {
+
+                if (target >= nums[st] && target <= nums[mid]) {
+                    ed = mid - 1;
                 }
                 else {
-                    low = mid+1;
+                    st = mid + 1;
                 }
             }
 
-            ///// right sorted
+            // right sorted
 
             else {
 
-                if (target >= nums[mid] && target <= nums[high]){
-                    low = mid+1;
+                if (target >= nums[mid] && target <= nums[ed]) {
+                    st = mid+1;
                 }
                 else {
-                    high = mid-1;
+                    ed = mid - 1;
                 }
             }
         }
